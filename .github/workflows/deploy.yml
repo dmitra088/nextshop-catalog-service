@@ -1,0 +1,27 @@
+name: Deploy
+
+# Skeleton until Phase 2: the job is skipped while the repository variable DEPLOY_ENABLED is unset, which keeps the
+# production box's memory and the Actions minutes for the apps that are live. Set DEPLOY_ENABLED=true to deploy.
+# The shared workflow in nextshop-infra builds the arm64 image, pushes it to ECR, rolls it out on the EC2 host and
+# checks /api/catalog/healthz through CloudFront, asserting the deployed SHA.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: read
+  id-token: write
+
+concurrency:
+  group: deploy-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: vars.DEPLOY_ENABLED == 'true'
+    uses: dmitra088/nextshop-infra/.github/workflows/deploy-app.yml@main
+    with:
+      app: catalog-service
+      health-path: /api/catalog/healthz

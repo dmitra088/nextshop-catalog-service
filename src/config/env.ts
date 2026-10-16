@@ -1,0 +1,57 @@
+import * as z from "zod";
+
+/** Local defaults (contracts §3), so `npm run dev` works without a .env. Production must set every one of them. */
+export const DEV_DEFAULTS = {
+  DATABASE_URL: "postgres://catalog_user:catalog_dev_password@127.0.0.1:55432/catalog_db",
+  AUTH_INTERNAL_URL: "http://localhost:4000",
+  PUBLIC_URL: "http://localhost:3000",
+} as const;
+
+const optional = z.preprocess(
+  (value) => (typeof value === "string" && value.trim() === "" ? undefined : value),
+  z.string().trim().optional()
+);
+
+const isHttpUrl = (value: string) => {
+  try {
+    const { protocol } = new URL(value);
+    return protocol === "http:" || protocol === "https:";
+  } catch {
+    return false;
+  }
+};
+
+export const envSchema = z
+  .object({
+    NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+    PORT: z.coerce.number().int().min(1).max(65_535).default(4001),
+    DATABASE_URL: optional.refine((value) => value === undefined || /^postgres(ql)?:\/\//.test(value), {
+      message: "must be a postgres:// connection URL",
+    }),
+    /** auth-service on the internal network, for requireUser/requireAdmin. */
+    AUTH_INTERNAL_URL: optional.refine((value) => value === undefined || isHttpUrl(value), {
+      message: "must be an http(s) URL such as http://auth-service:4000",
+    }),
+    /** The gateway origin; writes must come from it (requireSameOrigin). */
+    PUBLIC_URL: optional.refine((value) => value === undefined || isHttpUrl(value), {
+      message: "must be an http(s) URL such as https://d1234.cloudfront.net",
+    }),
+    LOG_LEVEL: z.enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"]).default("info"),
+    GIT_SHA: z.string().trim().min(1).default("dev"),
+  })
+  .transform((env, ctx) => {
+    const required = (key: keyof typeof DEV_DEFAULTS): string => {
+      const value = env[key];
+      if (value !== undefined) return value;
+      if (env.NODE_ENV === "production") ctx.addIssue({ code: "custom", path: [key], message: "is required in production" });
+      return DEV_DEFAULTS[key];
+    };
+    return {
+      ...env,
+      DATABASE_URL: required("DATABASE_URL"),
+      AUTH_INTERNAL_URL: required("AUTH_INTERNAL_URL"),
+      PUBLIC_URL: new URL(required("PUBLIC_URL")).origin,
+    };
+  });
+
+export type Env = z.output<typeof envSchema>;

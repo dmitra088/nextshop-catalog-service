@@ -1,0 +1,17 @@
+# Keep secrets, local state and build output out of the build context.
+.env
+.env.*
+!.env.example
+node_modules
+dist
+coverage
+*.log
+.git
+.github
+test
+vitest.config.ts
+eslint.config.js
+README.md
+Dockerfile
+.dockerignore
+drizzle.config.ts
