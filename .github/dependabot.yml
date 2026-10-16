@@ -32,3 +32,7 @@ updates:
     groups:
       actions:
         patterns: ["*"]
+    ignore:
+      # The shared deploy workflow lives in the private nextshop-infra repo, which Dependabot can't read (its run fails
+      # with "Repository not found"). It's pinned to main on purpose, so there's nothing to update.
+      - dependency-name: "dmitra088/nextshop-infra*"
