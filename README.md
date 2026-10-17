@@ -12,6 +12,30 @@ endpoints.
 - Writes must be JSON (`requireJson`, otherwise 415) from the gateway origin (`requireSameOrigin`, otherwise 403).
   There's no CORS.
 
+## Install
+
+`@dmitra088/nextshop-service-kit` comes from GitHub Packages, which needs a token even for your own private packages.
+`.npmrc` reads it from `NODE_AUTH_TOKEN`, and the GitHub CLI's token works (it has `read:packages`):
+
+```powershell
+# PowerShell (the variable lasts for this terminal only)
+$env:NODE_AUTH_TOKEN = gh auth token
+npm ci
+```
+
+```sh
+# Git Bash, macOS, Linux
+NODE_AUTH_TOKEN=$(gh auth token) npm ci
+```
+
+Without it npm stops with `E401 Unauthorized … nextshop-service-kit`. If a failed install leaves a half-written
+`node_modules` that Windows won't let npm remove (`EPERM`), close editors using the folder, delete `node_modules` and
+run the install again.
+
+On its own this repo runs only catalog-service, at http://localhost:4001. To run the whole site, clone
+[nextshop-infra](https://github.com/dmitra088/nextshop-infra), the workspace root: `npm run clone` there fetches every
+repo into place, then `npm install` (with the same token) and `npm run dev` serve it at http://localhost:3000.
+
 ## Layout
 
 ```
