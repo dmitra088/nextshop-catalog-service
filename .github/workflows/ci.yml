@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   check:
-    name: Lint, typecheck, test, build
+    name: Lint, typecheck, migrations, test, build
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -38,5 +38,18 @@ jobs:
 
       - run: npm run lint
       - run: npm run typecheck
+      # drizzle-kit reads only the schema and migrations/meta; neither command connects to a database. generate exits 0
+      # even when it fails (a rename question it can't ask without a terminal, a schema that doesn't load), so the step
+      # also requires its success message.
+      - name: Migrations match the schema
+        run: |
+          npx drizzle-kit check
+          out=$(npx drizzle-kit generate 2>&1) || { printf '%s\n' "$out"; exit 1; }
+          printf '%s\n' "$out"
+          if ! grep -q "No schema changes, nothing to migrate" <<<"$out" || [ -n "$(git status --porcelain -- migrations)" ]; then
+            git status --porcelain -- migrations
+            echo "::error::the migrations don't match src/db/schema.ts: run npm run db:generate in a terminal (it may ask about renames) and commit the migration"
+            exit 1
+          fi
       - run: npm test
       - run: npm run build
