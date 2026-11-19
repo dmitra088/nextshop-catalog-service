@@ -22,6 +22,8 @@ WORKDIR /app
 COPY --from=build /app/package.json ./package.json
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
+# The SQL migrations and meta/_journal.json, at /app/migrations: dist/index.js applies them before it listens.
+COPY migrations ./migrations
 # The image's built-in non-root user (uid 1000). The app writes nothing to disk.
 USER node
 EXPOSE 4000

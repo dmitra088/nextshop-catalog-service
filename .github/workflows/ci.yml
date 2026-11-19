@@ -20,6 +20,20 @@ jobs:
     name: Lint, typecheck, migrations, test, build
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      TEST_DATABASE_ADMIN_URL: postgres://postgres:postgres@localhost:5432/postgres
     steps:
       - uses: actions/checkout@v7
 
@@ -30,8 +44,7 @@ jobs:
           registry-url: https://npm.pkg.github.com
           scope: "@dmitra088"
 
-      # @dmitra088/nextshop-service-kit comes from GitHub Packages: this repo needs Read access to the package
-      # (package settings > Manage Actions access).
+      # @dmitra088/nextshop-service-kit comes from GitHub Packages (Manage Actions access: Read).
       - run: npm ci
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -51,5 +64,6 @@ jobs:
             echo "::error::the migrations don't match src/db/schema.ts: run npm run db:generate in a terminal (it may ask about renames) and commit the migration"
             exit 1
           fi
+      # Includes test/openapi.test.ts, which fails when the generated document differs from openapi.json.
       - run: npm test
       - run: npm run build
