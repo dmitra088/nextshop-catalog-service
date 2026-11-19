@@ -15,6 +15,8 @@ import type { Database } from "./db/client.js";
 import { noStore } from "./http/cache.js";
 import { GATEWAY_HEALTH_PATH } from "./modules/health/health.routes.js";
 import { productsRouter, productsRoutes } from "./modules/products/products.routes.js";
+import { searchRouter, searchRoutes } from "./modules/search/search.routes.js";
+import { taxonomyRouter, taxonomyRoutes } from "./modules/taxonomy/taxonomy.routes.js";
 
 const SERVICE = "catalog-service";
 
@@ -46,8 +48,11 @@ export function createApp({ env, logger, pool, db }: AppDeps): express.Express {
   // JSON only, and writes only from the gateway origin. There is no CORS: browsers reach this service same-origin.
   app.use(requireJson, requireSameOrigin(env.PUBLIC_URL), express.json({ limit: "100kb" }));
 
-  // api.md's mount order: /internal (internalAuth), then /api/catalog/admin (requireAdmin), then the public routes.
+  // api.md's mount order: /internal (internalAuth), then /api/catalog/admin (requireAdmin), then the public reads,
+  // which need no guard. Their 200s are the only responses sent with Cache-Control: public (http/cache.ts).
+  app.use(taxonomyRoutes.prefix, taxonomyRouter(db));
   app.use(productsRoutes.prefix, productsRouter(db));
+  app.use(searchRoutes.prefix, searchRouter(db));
 
   app.use(notFoundHandler);
   app.use(errorHandler);

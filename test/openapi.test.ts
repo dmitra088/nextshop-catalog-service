@@ -75,8 +75,29 @@ describe("openapi.json", () => {
   it("documents the health path the gateway checks, and the routes app.ts mounts", async () => {
     const { paths } = await generate();
     expect(GATEWAY_HEALTH_PATH).toBe("/api/catalog/healthz");
-    expect(Object.keys(paths[GATEWAY_HEALTH_PATH] ?? {})).toEqual(["get"]);
-    expect(Object.keys(paths["/api/catalog/products"] ?? {})).toEqual(["get"]);
+    // api.md's catalog-service routes table: the health path and the public reads (the admin routes come with B2's
+    // third slice).
+    expect(Object.fromEntries(Object.entries(paths).map(([path, item]) => [path, Object.keys(item)]))).toEqual({
+      [GATEWAY_HEALTH_PATH]: ["get"],
+      "/api/catalog/departments": ["get"],
+      "/api/catalog/products": ["get"],
+      "/api/catalog/products/batch": ["get"],
+      "/api/catalog/products/{id}": ["get"],
+      "/api/catalog/search/refine": ["get"],
+    });
+  });
+
+  it("documents the product list's query as api.md writes it", async () => {
+    const parameters = (await generate()).paths["/api/catalog/products"]?.get?.parameters ?? [];
+    expect(parameters.map(({ name, required }) => ({ name, required }))).toEqual(
+      ["q", "path", "type", "min", "max", "rating", "deals", "sort", "page", "pageSize"].map((name) => ({
+        name,
+        required: false,
+      }))
+    );
+    // type repeats (type=a&type=b): OpenAPI's default for a query array, style form with explode.
+    expect(parameters.find(({ name }) => name === "type")?.schema).toMatchObject({ type: "array", maxItems: 20 });
+    expect(parameters.find(({ name }) => name === "pageSize")?.schema).toMatchObject({ maximum: 48, default: 12 });
   });
 });
 

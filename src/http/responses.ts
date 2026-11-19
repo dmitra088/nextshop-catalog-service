@@ -30,3 +30,18 @@ export function errorResponse(
 export const validationFailed = errorResponse("Some fields are missing or invalid.", ["validation_failed"], {
   issues: z.array(validationIssue),
 });
+
+/** The 503 of every route that reads catalog_db: what toAppError makes of SQLSTATE 40P01, 40001, 55P03 or 57014. */
+export const dbBusy = errorResponse(
+  "The database is busy (a deadlock, a lock or a statement timeout). Sent with Retry-After: 5.",
+  ["db_busy"]
+);
+
+/**
+ * The 400 of a route that takes no query string: buildRouter checks it against an empty strict schema, so any key is
+ * refused, with validate()'s issues.
+ */
+export const unexpectedQuery: ResponseDefinition = {
+  description: "The route takes no query parameters: a query string with any key is refused.",
+  schema: validationFailed.schema,
+};

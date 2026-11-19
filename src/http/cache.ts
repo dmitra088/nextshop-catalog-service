@@ -1,4 +1,4 @@
-import type { RequestHandler } from "express";
+import type { RequestHandler, Response } from "express";
 
 // api.md "Caching". Health and readiness send their own `no-store` and are mounted before `noStore`.
 
@@ -16,3 +16,12 @@ export const noStore: RequestHandler = (_req, res, next) => {
   res.set("Cache-Control", PRIVATE_NO_STORE);
   next();
 };
+
+/**
+ * Sends a public read's 200. The only place PUBLIC_READ replaces the app-wide private, no-store: it runs once the body
+ * is built, so anything thrown on the way (a 404, a 503) still goes out uncacheable.
+ */
+export function sendPublicRead(res: Response, body: unknown): void {
+  res.set("Cache-Control", PUBLIC_READ);
+  res.status(200).json(body);
+}
