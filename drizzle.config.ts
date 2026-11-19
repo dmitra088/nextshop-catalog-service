@@ -1,6 +1,7 @@
 import { defineConfig } from "drizzle-kit";
 
-// `npm run db:generate` writes SQL migrations for src/db/schema.ts into migrations/ (Phase 2).
+// `npm run db:generate -- --name=<change>` writes a SQL migration for src/db/schema.ts into migrations/.
+// `npm run db:migrate` applies them to the LOCAL database below; production migrates only at service startup.
 export default defineConfig({
   dialect: "postgresql",
   schema: "./src/db/schema.ts",

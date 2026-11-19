@@ -1,11 +1,11 @@
 import { AppError } from "@dmitra088/nextshop-service-kit";
-import type { Product } from "../../db/schema.js";
+import type { ProductSearchRow } from "../../db/schema.js";
 import type { ProductsRepository } from "./products.repository.js";
 import type { ListProductsQuery } from "./products.schema.js";
 
 export const NOT_IMPLEMENTED_MESSAGE = "Arrives in Phase 2; the zones use web-kit mock data until then.";
 
-export type ProductPage = { items: Product[]; total: number; page: number; pageCount: number };
+export type ProductPage = { items: ProductSearchRow[]; total: number; page: number; pageCount: number };
 
 /** Business rules for products. Talks to the repository, never to Express. */
 export class ProductsService {
