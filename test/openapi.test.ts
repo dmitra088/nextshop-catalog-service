@@ -75,8 +75,8 @@ describe("openapi.json", () => {
   it("documents the health path the gateway checks, and the routes app.ts mounts", async () => {
     const { paths } = await generate();
     expect(GATEWAY_HEALTH_PATH).toBe("/api/catalog/healthz");
-    // api.md's catalog-service routes table: the health path and the public reads (the admin routes come with B2's
-    // third slice).
+    // api.md's catalog-service routes table, without the internal reservation API: the health path, the public reads
+    // and the admin routes.
     expect(Object.fromEntries(Object.entries(paths).map(([path, item]) => [path, Object.keys(item)]))).toEqual({
       [GATEWAY_HEALTH_PATH]: ["get"],
       "/api/catalog/departments": ["get"],
@@ -84,7 +84,64 @@ describe("openapi.json", () => {
       "/api/catalog/products/batch": ["get"],
       "/api/catalog/products/{id}": ["get"],
       "/api/catalog/search/refine": ["get"],
+      "/api/catalog/admin/products": ["get", "post"],
+      "/api/catalog/admin/products/{id}": ["get", "patch"],
+      "/api/catalog/admin/products/{id}/stock": ["post"],
+      "/api/catalog/admin/stats": ["get"],
     });
+  });
+
+  it("documents a 400 on every route a router serves: buildRouter checks every query string", async () => {
+    for (const [path, item] of Object.entries((await generate()).paths)) {
+      // service-kit's healthRouter serves the health path, outside buildRouter.
+      if (path === GATEWAY_HEALTH_PATH) continue;
+      for (const [method, operation] of Object.entries(item)) {
+        expect(Object.keys(operation?.responses ?? {}), `${method} ${path}`).toContain("400");
+      }
+    }
+  });
+
+  it("documents the admin routes behind the session cookie, with api.md's request schemas", async () => {
+    const { paths, components } = await generate();
+    const admin = Object.entries(paths).filter(([path]) => path.startsWith("/api/catalog/admin/"));
+    expect(admin).toHaveLength(4);
+    for (const [path, item] of admin) {
+      for (const [method, operation] of Object.entries(item)) {
+        expect(operation?.security, `${method} ${path}`).toEqual([{ session: [] }]);
+        expect(Object.keys(operation?.responses ?? {}), `${method} ${path}`).toEqual(
+          expect.arrayContaining(["401", "403"])
+        );
+      }
+    }
+    expect(components?.securitySchemes.session).toMatchObject({ in: "cookie", name: "better-auth.session_token" });
+    // The public reads need no session.
+    expect(paths["/api/catalog/products"]?.get?.security).toBeUndefined();
+
+    const bodyOf = (path: string, method: "post" | "patch") =>
+      paths[path]?.[method]?.requestBody?.content["application/json"].schema as {
+        properties: Record<string, unknown>;
+        required?: string[];
+        additionalProperties: unknown;
+      };
+    // Strict bodies: stock, rating, reviewCount, imageUrl and id aren't fields, so sending one is a 400.
+    const create = bodyOf("/api/catalog/admin/products", "post");
+    const patch = bodyOf("/api/catalog/admin/products/{id}", "patch");
+    const fields = ["name", "brand", "path", "priceCents", "compareAtCents", "status", "colours"];
+    for (const body of [create, patch]) {
+      expect(body.additionalProperties).toBe(false);
+      expect(Object.keys(body.properties)).toEqual(fields);
+    }
+    expect(create.required).toEqual(["name", "brand", "path", "priceCents"]);
+    expect(patch.required).toBeUndefined();
+    const stock = bodyOf("/api/catalog/admin/products/{id}/stock", "post");
+    expect(stock).toMatchObject({ required: ["delta"], additionalProperties: false });
+    expect(stock.properties.delta).toMatchObject({ type: "integer", minimum: -10_000, maximum: 10_000 });
+
+    const list = paths["/api/catalog/admin/products"]?.get?.parameters ?? [];
+    expect(list.map(({ name, required }) => ({ name, required }))).toEqual(
+      ["page", "pageSize", "status"].map((name) => ({ name, required: false }))
+    );
+    expect(list.find(({ name }) => name === "pageSize")?.schema).toMatchObject({ maximum: 200, default: 12 });
   });
 
   it("documents the product list's query as api.md writes it", async () => {

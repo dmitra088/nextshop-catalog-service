@@ -31,6 +31,39 @@ export const validationFailed = errorResponse("Some fields are missing or invali
   issues: z.array(validationIssue),
 });
 
+/**
+ * The 400 of a route that takes a JSON body: the body (or a rule the handler checks, such as a product's path) doesn't
+ * match, with `issues`; or body-parser couldn't read it as JSON at all.
+ */
+export const invalidBody: ResponseDefinition = {
+  description:
+    "validation_failed: some fields are missing or invalid (issues). invalid_json or bad_request: the body " +
+    "couldn't be read as JSON.",
+  schema: z.union([
+    validationFailed.schema,
+    errorResponse("The body isn't JSON.", ["invalid_json", "bad_request"]).schema,
+  ]),
+};
+
+/** express.json's 100 kB cap on every write. */
+export const payloadTooLarge = errorResponse("The body is over 100 kB.", ["payload_too_large"]);
+
+/** requireJson: a write whose body or Content-Type isn't JSON. */
+export const unsupportedMediaType = errorResponse("The body isn't sent as JSON (Content-Type: application/json).", [
+  "unsupported_media_type",
+]);
+
+/** requireUser and requireAdmin: no valid session cookie. */
+export const unauthorized = errorResponse("No valid session: sign in first.", ["unauthorized"]);
+
+/** An unknown or malformed id, answered before any query in the malformed case. */
+export const notFound = errorResponse("An unknown or malformed id.", ["not_found"]);
+
+/** The backstop behind a handler's own checks: a foreign key (23503) or CHECK (23514) that Postgres refused. */
+export const constraintViolation = errorResponse("The change breaks a data rule the database enforces.", [
+  "constraint_violation",
+]);
+
 /** The 503 of every route that reads catalog_db: what toAppError makes of SQLSTATE 40P01, 40001, 55P03 or 57014. */
 export const dbBusy = errorResponse(
   "The database is busy (a deadlock, a lock or a statement timeout). Sent with Retry-After: 5.",

@@ -1,12 +1,15 @@
 import { and, asc, count, desc, eq, gte, inArray, isNotNull, lte, ne, sql, type SQL } from "drizzle-orm";
-import type { Database } from "../../db/client.js";
+import type { Database, Executor } from "../../db/client.js";
 import { productColours, productSearch, type ProductSearchRow } from "../../db/schema.js";
 import { containsNul } from "../../db/text.js";
 import { termConditions } from "../search/search.terms.js";
 import type { Colour, PublicStatus, Sort } from "./products.schema.js";
 
-/** What a public Product is built from: the product, its taxonomy path from the view, and (separately) its colours. */
-const PRODUCT_COLUMNS = {
+/**
+ * What a Product is built from: the product, its taxonomy path from the view, and (separately) its colours. The admin
+ * module selects these plus the timestamps.
+ */
+export const PRODUCT_COLUMNS = {
   id: productSearch.id,
   name: productSearch.name,
   brand: productSearch.brand,
@@ -75,6 +78,26 @@ function orderBy({ sort, q }: ProductOrder): SQL[] {
  * parameter as integer and fail the query on one above 2,147,483,647 (22003, a 500), so they're cast to bigint.
  */
 const asBigint = (cents: number): SQL => sql`${cents}::bigint`;
+
+/**
+ * The colours of `ids` in swatch order, by product id; a product without colours has no entry. On `db` or inside a
+ * transaction, so an admin write can answer with exactly the colours it wrote.
+ */
+export async function coloursOf(db: Executor, ids: readonly number[]): Promise<Map<number, Colour[]>> {
+  const colours = new Map<number, Colour[]>();
+  if (ids.length === 0) return colours;
+  const rows = await db
+    .select({ productId: productColours.productId, name: productColours.name, hex: productColours.hex })
+    .from(productColours)
+    .where(inArray(productColours.productId, [...ids]))
+    .orderBy(asc(productColours.productId), asc(productColours.position));
+  for (const { productId, name, hex } of rows) {
+    const list = colours.get(productId);
+    if (list) list.push({ name, hex });
+    else colours.set(productId, [{ name, hex }]);
+  }
+  return colours;
+}
 
 /** Steps 1 and 2, the base set: active products within the path's scope that pass every filter except type. */
 function baseSet(filter: ProductFilter): SQL | undefined {
@@ -161,19 +184,7 @@ export class ProductsRepository {
   }
 
   /** The colours of `ids` in swatch order, by product id. A product without colours has no entry. */
-  async coloursOf(ids: readonly number[]): Promise<Map<number, Colour[]>> {
-    const colours = new Map<number, Colour[]>();
-    if (ids.length === 0) return colours;
-    const rows = await this.db
-      .select({ productId: productColours.productId, name: productColours.name, hex: productColours.hex })
-      .from(productColours)
-      .where(inArray(productColours.productId, [...ids]))
-      .orderBy(asc(productColours.productId), asc(productColours.position));
-    for (const { productId, name, hex } of rows) {
-      const list = colours.get(productId);
-      if (list) list.push({ name, hex });
-      else colours.set(productId, [{ name, hex }]);
-    }
-    return colours;
+  coloursOf(ids: readonly number[]): Promise<Map<number, Colour[]>> {
+    return coloursOf(this.db, ids);
   }
 }

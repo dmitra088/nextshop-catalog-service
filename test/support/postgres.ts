@@ -112,6 +112,17 @@ export function testDatabaseUrl(name: string): string {
 }
 
 /**
+ * The superuser's URL for one of this run's databases, for the few things TEST_ROLE may not do there, such as raising
+ * its own deadlock_timeout. Never for the app under test, which must run with production's privileges.
+ */
+export function adminDatabaseUrl(name: string): string {
+  if (!name.startsWith(TEST_DATABASE_PREFIX)) throw new Error(`${name} isn't one of the test databases`);
+  const url = new URL(ADMIN_URL);
+  url.pathname = `/${name}`;
+  return url.toString();
+}
+
+/**
  * Drops every database whose name starts with `prefix`, which must be one run's own (`catalog_test_<run id>_`).
  * starts_with, not LIKE, because "_" is a LIKE wildcard. FORCE ends any session a failed test left behind.
  */

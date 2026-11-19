@@ -13,6 +13,7 @@ import type { Pool } from "pg";
 import type { Env } from "./config/env.js";
 import type { Database } from "./db/client.js";
 import { noStore } from "./http/cache.js";
+import { adminRouter, adminRoutes } from "./modules/admin/admin.routes.js";
 import { GATEWAY_HEALTH_PATH } from "./modules/health/health.routes.js";
 import { productsRouter, productsRoutes } from "./modules/products/products.routes.js";
 import { searchRouter, searchRoutes } from "./modules/search/search.routes.js";
@@ -21,7 +22,7 @@ import { taxonomyRouter, taxonomyRoutes } from "./modules/taxonomy/taxonomy.rout
 const SERVICE = "catalog-service";
 
 export type AppDeps = {
-  env: Pick<Env, "GIT_SHA" | "PUBLIC_URL">;
+  env: Pick<Env, "GIT_SHA" | "PUBLIC_URL" | "AUTH_INTERNAL_URL">;
   logger: Logger;
   /** The service's own pool: GET /readyz asks it, and nothing else. */
   pool: Pool;
@@ -50,6 +51,8 @@ export function createApp({ env, logger, pool, db }: AppDeps): express.Express {
 
   // api.md's mount order: /internal (internalAuth), then /api/catalog/admin (requireAdmin), then the public reads,
   // which need no guard. Their 200s are the only responses sent with Cache-Control: public (http/cache.ts).
+  // The admin router asks auth-service about every request under its prefix before anything else runs.
+  app.use(adminRoutes.prefix, adminRouter({ db, authInternalUrl: env.AUTH_INTERNAL_URL }));
   app.use(taxonomyRoutes.prefix, taxonomyRouter(db));
   app.use(productsRoutes.prefix, productsRouter(db));
   app.use(searchRoutes.prefix, searchRouter(db));

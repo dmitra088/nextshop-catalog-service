@@ -3,10 +3,17 @@ import { searchTerms } from "../search/search.terms.js";
 import {
   isPublicRow,
   type ProductFilter,
+  type ProductRow,
   type ProductsRepository,
   type PublicProductRow,
 } from "./products.repository.js";
 import type { Batch, Colour, ListProductsQuery, Product, ProductList } from "./products.schema.js";
+
+/** A product's taxonomy path as slugs: two for a product on a category leaf, three under a subcategory. */
+export const productPath = (row: Pick<ProductRow, "departmentSlug" | "categorySlug" | "subcategorySlug">): string[] =>
+  row.subcategorySlug === null
+    ? [row.departmentSlug, row.categorySlug]
+    : [row.departmentSlug, row.categorySlug, row.subcategorySlug];
 
 /** api.md's Product for a product_search row and the colours read for its page. */
 export function toProduct(row: PublicProductRow, colours: ReadonlyMap<number, readonly Colour[]>): Product {
@@ -19,10 +26,7 @@ export function toProduct(row: PublicProductRow, colours: ReadonlyMap<number, re
     currency: "USD",
     rating: row.rating,
     reviewCount: row.reviewCount,
-    path:
-      row.subcategorySlug === null
-        ? [row.departmentSlug, row.categorySlug]
-        : [row.departmentSlug, row.categorySlug, row.subcategorySlug],
+    path: productPath(row),
     colours: [...(colours.get(row.id) ?? [])],
     imageUrl: row.imageUrl,
     status: row.status,
