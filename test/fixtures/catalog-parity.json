@@ -1,0 +1,1417 @@
+{
+  "generatedBy": "scripts/generate-seed.mjs, from @dmitra088/nextshop-web-kit 0.1.0. The layout is in its header.",
+  "listings": [
+    {
+      "name": "defaults: relevance without q is id order",
+      "url": "/api/catalog/products",
+      "query": {},
+      "webKit": { "scope": null, "query": { "q": "", "types": [], "deals": false, "sort": "relevance", "page": 1 } },
+      "expected": {
+        "ids": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
+        "total": 72,
+        "page": 1,
+        "pageCount": 6,
+        "facets": {
+          "types": {
+            "headphones": 8,
+            "speakers": 3,
+            "turntables": 1,
+            "amplifiers": 2,
+            "accessories": 1,
+            "laptops": 1,
+            "monitors": 1,
+            "smartphones": 1,
+            "cases": 1,
+            "chargers": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "sort=relevance and pageSize=12 sent explicitly, page 2",
+      "url": "/api/catalog/products?sort=relevance&page=2&pageSize=12",
+      "query": { "sort": "relevance", "page": "2", "pageSize": "12" },
+      "webKit": { "scope": null, "query": { "q": "", "types": [], "deals": false, "sort": "relevance", "page": 2 } },
+      "expected": {
+        "ids": ["13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24"],
+        "total": 72,
+        "page": 2,
+        "pageCount": 6,
+        "facets": {
+          "types": {
+            "headphones": 8,
+            "speakers": 3,
+            "turntables": 1,
+            "amplifiers": 2,
+            "accessories": 1,
+            "laptops": 1,
+            "monitors": 1,
+            "smartphones": 1,
+            "cases": 1,
+            "chargers": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "price-asc: equal prices keep id order",
+      "url": "/api/catalog/products?sort=price-asc",
+      "query": { "sort": "price-asc" },
+      "webKit": { "scope": null, "query": { "q": "", "types": [], "deals": false, "sort": "price-asc", "page": 1 } },
+      "expected": {
+        "ids": ["51", "49", "58", "70", "41", "56", "15", "40", "60", "48", "55", "67"],
+        "total": 72,
+        "page": 1,
+        "pageCount": 6,
+        "facets": {
+          "types": {
+            "headphones": 8,
+            "speakers": 3,
+            "turntables": 1,
+            "amplifiers": 2,
+            "accessories": 1,
+            "laptops": 1,
+            "monitors": 1,
+            "smartphones": 1,
+            "cases": 1,
+            "chargers": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "price-asc, page 2: four products at $29",
+      "url": "/api/catalog/products?sort=price-asc&page=2",
+      "query": { "sort": "price-asc", "page": "2" },
+      "webKit": { "scope": null, "query": { "q": "", "types": [], "deals": false, "sort": "price-asc", "page": 2 } },
+      "expected": {
+        "ids": ["53", "38", "57", "61", "54", "19", "50", "59", "69", "32", "46", "39"],
+        "total": 72,
+        "page": 2,
+        "pageCount": 6,
+        "facets": {
+          "types": {
+            "headphones": 8,
+            "speakers": 3,
+            "turntables": 1,
+            "amplifiers": 2,
+            "accessories": 1,
+            "laptops": 1,
+            "monitors": 1,
+            "smartphones": 1,
+            "cases": 1,
+            "chargers": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "price-desc",
+      "url": "/api/catalog/products?sort=price-desc",
+      "query": { "sort": "price-desc" },
+      "webKit": { "scope": null, "query": { "q": "", "types": [], "deals": false, "sort": "price-desc", "page": 1 } },
+      "expected": {
+        "ids": ["16", "21", "18", "13", "3", "22", "9", "17", "26", "12", "4", "23"],
+        "total": 72,
+        "page": 1,
+        "pageCount": 6,
+        "facets": {
+          "types": {
+            "headphones": 8,
+            "speakers": 3,
+            "turntables": 1,
+            "amplifiers": 2,
+            "accessories": 1,
+            "laptops": 1,
+            "monitors": 1,
+            "smartphones": 1,
+            "cases": 1,
+            "chargers": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "rating: by rating, then review count",
+      "url": "/api/catalog/products?sort=rating",
+      "query": { "sort": "rating" },
+      "webKit": { "scope": null, "query": { "q": "", "types": [], "deals": false, "sort": "rating", "page": 1 } },
+      "expected": {
+        "ids": ["55", "2", "48", "58", "52", "69", "22", "20", "44", "70", "27", "50"],
+        "total": 72,
+        "page": 1,
+        "pageCount": 6,
+        "facets": {
+          "types": {
+            "headphones": 8,
+            "speakers": 3,
+            "turntables": 1,
+            "amplifiers": 2,
+            "accessories": 1,
+            "laptops": 1,
+            "monitors": 1,
+            "smartphones": 1,
+            "cases": 1,
+            "chargers": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "rating, page 2: products 25 and 68 tie on rating and review count",
+      "url": "/api/catalog/products?sort=rating&page=2",
+      "query": { "sort": "rating", "page": "2" },
+      "webKit": { "scope": null, "query": { "q": "", "types": [], "deals": false, "sort": "rating", "page": 2 } },
+      "expected": {
+        "ids": ["64", "26", "37", "59", "7", "13", "38", "15", "49", "25", "68", "57"],
+        "total": 72,
+        "page": 2,
+        "pageCount": 6,
+        "facets": {
+          "types": {
+            "headphones": 8,
+            "speakers": 3,
+            "turntables": 1,
+            "amplifiers": 2,
+            "accessories": 1,
+            "laptops": 1,
+            "monitors": 1,
+            "smartphones": 1,
+            "cases": 1,
+            "chargers": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "newest: id descending",
+      "url": "/api/catalog/products?sort=newest",
+      "query": { "sort": "newest" },
+      "webKit": { "scope": null, "query": { "q": "", "types": [], "deals": false, "sort": "newest", "page": 1 } },
+      "expected": {
+        "ids": ["72", "71", "70", "69", "68", "67", "66", "65", "64", "63", "62", "61"],
+        "total": 72,
+        "page": 1,
+        "pageCount": 6,
+        "facets": {
+          "types": {
+            "headphones": 8,
+            "speakers": 3,
+            "turntables": 1,
+            "amplifiers": 2,
+            "accessories": 1,
+            "laptops": 1,
+            "monitors": 1,
+            "smartphones": 1,
+            "cases": 1,
+            "chargers": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "a page far past the end answers the last page",
+      "url": "/api/catalog/products?sort=price-desc&page=99",
+      "query": { "sort": "price-desc", "page": "99" },
+      "webKit": { "scope": null, "query": { "q": "", "types": [], "deals": false, "sort": "price-desc", "page": 99 } },
+      "expected": {
+        "ids": ["48", "55", "67", "15", "40", "60", "41", "56", "70", "49", "58", "51"],
+        "total": 72,
+        "page": 6,
+        "pageCount": 6,
+        "facets": {
+          "types": {
+            "headphones": 8,
+            "speakers": 3,
+            "turntables": 1,
+            "amplifiers": 2,
+            "accessories": 1,
+            "laptops": 1,
+            "monitors": 1,
+            "smartphones": 1,
+            "cases": 1,
+            "chargers": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "deals=0 filters nothing",
+      "url": "/api/catalog/products?deals=0",
+      "query": { "deals": "0" },
+      "webKit": { "scope": null, "query": { "q": "", "types": [], "deals": false, "sort": "relevance", "page": 1 } },
+      "expected": {
+        "ids": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
+        "total": 72,
+        "page": 1,
+        "pageCount": 6,
+        "facets": {
+          "types": {
+            "headphones": 8,
+            "speakers": 3,
+            "turntables": 1,
+            "amplifiers": 2,
+            "accessories": 1,
+            "laptops": 1,
+            "monitors": 1,
+            "smartphones": 1,
+            "cases": 1,
+            "chargers": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "q=headphone: names containing the whole q come first (api.md's worked example)",
+      "url": "/api/catalog/products?q=headphone",
+      "query": { "q": "headphone" },
+      "webKit": {
+        "scope": null,
+        "query": { "q": "headphone", "types": [], "deals": false, "sort": "relevance", "page": 1 }
+      },
+      "expected": {
+        "ids": ["3", "7", "14", "1", "2", "4", "5", "6", "8"],
+        "total": 9,
+        "page": 1,
+        "pageCount": 1,
+        "facets": { "types": { "headphones": 8, "amplifiers": 1 } }
+      }
+    },
+    {
+      "name": "q=headphones matches as headphone; no name contains headphones, so id order",
+      "url": "/api/catalog/products?q=headphones",
+      "query": { "q": "headphones" },
+      "webKit": {
+        "scope": null,
+        "query": { "q": "headphones", "types": [], "deals": false, "sort": "relevance", "page": 1 }
+      },
+      "expected": {
+        "ids": ["1", "2", "3", "4", "5", "6", "7", "8", "14"],
+        "total": 9,
+        "page": 1,
+        "pageCount": 1,
+        "facets": { "types": { "headphones": 8, "amplifiers": 1 } }
+      }
+    },
+    {
+      "name": "q=headphone, price-asc",
+      "url": "/api/catalog/products?q=headphone&sort=price-asc",
+      "query": { "q": "headphone", "sort": "price-asc" },
+      "webKit": {
+        "scope": null,
+        "query": { "q": "headphone", "types": [], "deals": false, "sort": "price-asc", "page": 1 }
+      },
+      "expected": {
+        "ids": ["6", "2", "5", "8", "14", "7", "1", "4", "3"],
+        "total": 9,
+        "page": 1,
+        "pageCount": 1,
+        "facets": { "types": { "headphones": 8, "amplifiers": 1 } }
+      }
+    },
+    {
+      "name": "q=headphone, price-desc",
+      "url": "/api/catalog/products?q=headphone&sort=price-desc",
+      "query": { "q": "headphone", "sort": "price-desc" },
+      "webKit": {
+        "scope": null,
+        "query": { "q": "headphone", "types": [], "deals": false, "sort": "price-desc", "page": 1 }
+      },
+      "expected": {
+        "ids": ["3", "4", "1", "7", "14", "8", "5", "2", "6"],
+        "total": 9,
+        "page": 1,
+        "pageCount": 1,
+        "facets": { "types": { "headphones": 8, "amplifiers": 1 } }
+      }
+    },
+    {
+      "name": "q=headphone, rating",
+      "url": "/api/catalog/products?q=headphone&sort=rating",
+      "query": { "q": "headphone", "sort": "rating" },
+      "webKit": {
+        "scope": null,
+        "query": { "q": "headphone", "types": [], "deals": false, "sort": "rating", "page": 1 }
+      },
+      "expected": {
+        "ids": ["2", "7", "14", "1", "4", "3", "5", "6", "8"],
+        "total": 9,
+        "page": 1,
+        "pageCount": 1,
+        "facets": { "types": { "headphones": 8, "amplifiers": 1 } }
+      }
+    },
+    {
+      "name": "q=headphone, newest",
+      "url": "/api/catalog/products?q=headphone&sort=newest",
+      "query": { "q": "headphone", "sort": "newest" },
+      "webKit": {
+        "scope": null,
+        "query": { "q": "headphone", "types": [], "deals": false, "sort": "newest", "page": 1 }
+      },
+      "expected": {
+        "ids": ["14", "8", "7", "6", "5", "4", "3", "2", "1"],
+        "total": 9,
+        "page": 1,
+        "pageCount": 1,
+        "facets": { "types": { "headphones": 8, "amplifiers": 1 } }
+      }
+    },
+    {
+      "name": "q is lower-cased",
+      "url": "/api/catalog/products?q=HEADPHONE",
+      "query": { "q": "HEADPHONE" },
+      "webKit": {
+        "scope": null,
+        "query": { "q": "HEADPHONE", "types": [], "deals": false, "sort": "relevance", "page": 1 }
+      },
+      "expected": {
+        "ids": ["3", "7", "14", "1", "2", "4", "5", "6", "8"],
+        "total": 9,
+        "page": 1,
+        "pageCount": 1,
+        "facets": { "types": { "headphones": 8, "amplifiers": 1 } }
+      }
+    },
+    {
+      "name": "q is trimmed before relevance compares it with names",
+      "url": "/api/catalog/products?q=++headphone++",
+      "query": { "q": "  headphone  " },
+      "webKit": {
+        "scope": null,
+        "query": { "q": "headphone", "types": [], "deals": false, "sort": "relevance", "page": 1 }
+      },
+      "expected": {
+        "ids": ["3", "7", "14", "1", "2", "4", "5", "6", "8"],
+        "total": 9,
+        "page": 1,
+        "pageCount": 1,
+        "facets": { "types": { "headphones": 8, "amplifiers": 1 } }
+      }
+    },
+    {
+      "name": "multi-term q: relevance compares the whole q with the name",
+      "url": "/api/catalog/products?q=studio+headphone",
+      "query": { "q": "studio headphone" },
+      "webKit": {
+        "scope": null,
+        "query": { "q": "studio headphone", "types": [], "deals": false, "sort": "relevance", "page": 1 }
+      },
+      "expected": {
+        "ids": ["7", "1"],
+        "total": 2,
+        "page": 1,
+        "pageCount": 1,
+        "facets": { "types": { "headphones": 2 } }
+      }
+    },
+    {
+      "name": "multi-term q matching a name and a subcategory",
+      "url": "/api/catalog/products?q=wireless+headphones",
+      "query": { "q": "wireless headphones" },
+      "webKit": {
+        "scope": null,
+        "query": { "q": "wireless headphones", "types": [], "deals": false, "sort": "relevance", "page": 1 }
+      },
+      "expected": { "ids": ["2"], "total": 1, "page": 1, "pageCount": 1, "facets": { "types": { "headphones": 1 } } }
+    },
+    {
+      "name": "multi-term q matching a brand and a category, price-desc",
+      "url": "/api/catalog/products?q=harlow+audio&sort=price-desc",
+      "query": { "q": "harlow audio", "sort": "price-desc" },
+      "webKit": {
+        "scope": null,
+        "query": { "q": "harlow audio", "types": [], "deals": false, "sort": "price-desc", "page": 1 }
+      },
+      "expected": {
+        "ids": ["3", "9", "12", "5"],
+        "total": 4,
+        "page": 1,
+        "pageCount": 1,
+        "facets": { "types": { "headphones": 2, "speakers": 1, "turntables": 1 } }
+      }
+    },
+    {
+      "name": "q matches inside words: Kit, Kitebox, Kitchen",
+      "url": "/api/catalog/products?q=kit",
+      "query": { "q": "kit" },
+      "webKit": { "scope": null, "query": { "q": "kit", "types": [], "deals": false, "sort": "relevance", "page": 1 } },
+      "expected": {
+        "ids": ["61", "66", "69", "27", "28", "52", "53", "54", "55"],
+        "total": 9,
+        "page": 1,
+        "pageCount": 1,
+        "facets": { "types": {} }
+      }
+    },
+    {
+      "name": "q=audio, page 2",
+      "url": "/api/catalog/products?q=audio&page=2",
+      "query": { "q": "audio", "page": "2" },
+      "webKit": {
+        "scope": null,
+        "query": { "q": "audio", "types": [], "deals": false, "sort": "relevance", "page": 2 }
+      },
+      "expected": {
+        "ids": ["13", "14"],
+        "total": 14,
+        "page": 2,
+        "pageCount": 2,
+        "facets": { "types": { "headphones": 8, "speakers": 3, "turntables": 1, "amplifiers": 2 } }
+      }
+    },
+    {
+      "name": "q with an apostrophe",
+      "url": "/api/catalog/products?q=children%27s",
+      "query": { "q": "children's" },
+      "webKit": {
+        "scope": null,
+        "query": { "q": "children's", "types": [], "deals": false, "sort": "relevance", "page": 1 }
+      },
+      "expected": { "ids": ["58"], "total": 1, "page": 1, "pageCount": 1, "facets": { "types": {} } }
+    },
+    {
+      "name": "q=s strips to the empty term, which matches everything",
+      "url": "/api/catalog/products?q=s",
+      "query": { "q": "s" },
+      "webKit": { "scope": null, "query": { "q": "s", "types": [], "deals": false, "sort": "relevance", "page": 1 } },
+      "expected": {
+        "ids": ["1", "2", "4", "5", "6", "7", "9", "10", "11", "13", "14", "15"],
+        "total": 72,
+        "page": 1,
+        "pageCount": 6,
+        "facets": {
+          "types": {
+            "headphones": 8,
+            "speakers": 3,
+            "turntables": 1,
+            "amplifiers": 2,
+            "accessories": 1,
+            "laptops": 1,
+            "monitors": 1,
+            "smartphones": 1,
+            "cases": 1,
+            "chargers": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "q=s, the last page",
+      "url": "/api/catalog/products?q=s&page=6",
+      "query": { "q": "s", "page": "6" },
+      "webKit": { "scope": null, "query": { "q": "s", "types": [], "deals": false, "sort": "relevance", "page": 6 } },
+      "expected": {
+        "ids": ["28", "31", "37", "39", "40", "42", "48", "53", "54", "58", "64", "70"],
+        "total": 72,
+        "page": 6,
+        "pageCount": 6,
+        "facets": {
+          "types": {
+            "headphones": 8,
+            "speakers": 3,
+            "turntables": 1,
+            "amplifiers": 2,
+            "accessories": 1,
+            "laptops": 1,
+            "monitors": 1,
+            "smartphones": 1,
+            "cases": 1,
+            "chargers": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "q=_ is an ordinary character, and no product has one",
+      "url": "/api/catalog/products?q=_",
+      "query": { "q": "_" },
+      "webKit": { "scope": null, "query": { "q": "_", "types": [], "deals": false, "sort": "relevance", "page": 1 } },
+      "expected": { "ids": [], "total": 0, "page": 1, "pageCount": 1, "facets": { "types": {} } }
+    },
+    {
+      "name": "q=% is an ordinary character, and no product has one",
+      "url": "/api/catalog/products?q=%25",
+      "query": { "q": "%" },
+      "webKit": { "scope": null, "query": { "q": "%", "types": [], "deals": false, "sort": "relevance", "page": 1 } },
+      "expected": { "ids": [], "total": 0, "page": 1, "pageCount": 1, "facets": { "types": {} } }
+    },
+    {
+      "name": "a q that matches nothing",
+      "url": "/api/catalog/products?q=xylophone",
+      "query": { "q": "xylophone" },
+      "webKit": {
+        "scope": null,
+        "query": { "q": "xylophone", "types": [], "deals": false, "sort": "relevance", "page": 1 }
+      },
+      "expected": { "ids": [], "total": 0, "page": 1, "pageCount": 1, "facets": { "types": {} } }
+    },
+    {
+      "name": "a q that matches nothing, page 3: page 1 of 1",
+      "url": "/api/catalog/products?q=xylophone&page=3",
+      "query": { "q": "xylophone", "page": "3" },
+      "webKit": {
+        "scope": null,
+        "query": { "q": "xylophone", "types": [], "deals": false, "sort": "relevance", "page": 3 }
+      },
+      "expected": { "ids": [], "total": 0, "page": 1, "pageCount": 1, "facets": { "types": {} } }
+    },
+    {
+      "name": "path: a department",
+      "url": "/api/catalog/products?path=electronics&pageSize=12",
+      "query": { "path": "electronics", "pageSize": "12" },
+      "webKit": {
+        "scope": ["electronics"],
+        "query": { "q": "", "types": [], "deals": false, "sort": "relevance", "page": 1 }
+      },
+      "expected": {
+        "ids": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
+        "total": 26,
+        "page": 1,
+        "pageCount": 3,
+        "facets": {
+          "types": {
+            "headphones": 8,
+            "speakers": 3,
+            "turntables": 1,
+            "amplifiers": 2,
+            "accessories": 1,
+            "laptops": 1,
+            "monitors": 1,
+            "smartphones": 1,
+            "cases": 1,
+            "chargers": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "path: a department, one page past the end",
+      "url": "/api/catalog/products?path=electronics&page=4",
+      "query": { "path": "electronics", "page": "4" },
+      "webKit": {
+        "scope": ["electronics"],
+        "query": { "q": "", "types": [], "deals": false, "sort": "relevance", "page": 4 }
+      },
+      "expected": {
+        "ids": ["25", "26"],
+        "total": 26,
+        "page": 3,
+        "pageCount": 3,
+        "facets": {
+          "types": {
+            "headphones": 8,
+            "speakers": 3,
+            "turntables": 1,
+            "amplifiers": 2,
+            "accessories": 1,
+            "laptops": 1,
+            "monitors": 1,
+            "smartphones": 1,
+            "cases": 1,
+            "chargers": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "path: a category",
+      "url": "/api/catalog/products?path=electronics%2Faudio",
+      "query": { "path": "electronics/audio" },
+      "webKit": {
+        "scope": ["electronics", "audio"],
+        "query": { "q": "", "types": [], "deals": false, "sort": "relevance", "page": 1 }
+      },
+      "expected": {
+        "ids": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
+        "total": 14,
+        "page": 1,
+        "pageCount": 2,
+        "facets": { "types": { "headphones": 8, "speakers": 3, "turntables": 1, "amplifiers": 2 } }
+      }
+    },
+    {
+      "name": "path: a category, price-asc",
+      "url": "/api/catalog/products?path=electronics%2Faudio&sort=price-asc",
+      "query": { "path": "electronics/audio", "sort": "price-asc" },
+      "webKit": {
+        "scope": ["electronics", "audio"],
+        "query": { "q": "", "types": [], "deals": false, "sort": "price-asc", "page": 1 }
+      },
+      "expected": {
+        "ids": ["11", "6", "2", "10", "5", "8", "14", "7", "1", "4", "12", "9"],
+        "total": 14,
+        "page": 1,
+        "pageCount": 2,
+        "facets": { "types": { "headphones": 8, "speakers": 3, "turntables": 1, "amplifiers": 2 } }
+      }
+    },
+    {
+      "name": "path: a subcategory",
+      "url": "/api/catalog/products?path=electronics%2Faudio%2Fheadphones",
+      "query": { "path": "electronics/audio/headphones" },
+      "webKit": {
+        "scope": ["electronics", "audio", "headphones"],
+        "query": { "q": "", "types": [], "deals": false, "sort": "relevance", "page": 1 }
+      },
+      "expected": {
+        "ids": ["1", "2", "3", "4", "5", "6", "7", "8"],
+        "total": 8,
+        "page": 1,
+        "pageCount": 1,
+        "facets": { "types": { "headphones": 8 } }
+      }
+    },
+    {
+      "name": "path: a subcategory, rating",
+      "url": "/api/catalog/products?path=electronics%2Faudio%2Fheadphones&sort=rating",
+      "query": { "path": "electronics/audio/headphones", "sort": "rating" },
+      "webKit": {
+        "scope": ["electronics", "audio", "headphones"],
+        "query": { "q": "", "types": [], "deals": false, "sort": "rating", "page": 1 }
+      },
+      "expected": {
+        "ids": ["2", "7", "1", "4", "3", "5", "6", "8"],
+        "total": 8,
+        "page": 1,
+        "pageCount": 1,
+        "facets": { "types": { "headphones": 8 } }
+      }
+    },
+    {
+      "name": "path: a category without subcategories",
+      "url": "/api/catalog/products?path=home%2Fkitchen",
+      "query": { "path": "home/kitchen" },
+      "webKit": {
+        "scope": ["home", "kitchen"],
+        "query": { "q": "", "types": [], "deals": false, "sort": "relevance", "page": 1 }
+      },
+      "expected": { "ids": ["27", "28"], "total": 2, "page": 1, "pageCount": 1, "facets": { "types": {} } }
+    },
+    {
+      "name": "path: apparel/accessories, whose slug is also a subcategory's",
+      "url": "/api/catalog/products?path=apparel%2Faccessories",
+      "query": { "path": "apparel/accessories" },
+      "webKit": {
+        "scope": ["apparel", "accessories"],
+        "query": { "q": "", "types": [], "deals": false, "sort": "relevance", "page": 1 }
+      },
+      "expected": { "ids": ["37"], "total": 1, "page": 1, "pageCount": 1, "facets": { "types": {} } }
+    },
+    {
+      "name": "path: an unknown category matches nothing",
+      "url": "/api/catalog/products?path=electronics%2Fnothing",
+      "query": { "path": "electronics/nothing" },
+      "webKit": {
+        "scope": ["electronics", "nothing"],
+        "query": { "q": "", "types": [], "deals": false, "sort": "relevance", "page": 1 }
+      },
+      "expected": { "ids": [], "total": 0, "page": 1, "pageCount": 1, "facets": { "types": {} } }
+    },
+    {
+      "name": "type: one value, over the whole catalog",
+      "url": "/api/catalog/products?type=headphones",
+      "query": { "type": ["headphones"] },
+      "webKit": {
+        "scope": null,
+        "query": { "q": "", "types": ["headphones"], "deals": false, "sort": "relevance", "page": 1 }
+      },
+      "expected": {
+        "ids": ["1", "2", "3", "4", "5", "6", "7", "8"],
+        "total": 8,
+        "page": 1,
+        "pageCount": 1,
+        "facets": {
+          "types": {
+            "headphones": 8,
+            "speakers": 3,
+            "turntables": 1,
+            "amplifiers": 2,
+            "accessories": 1,
+            "laptops": 1,
+            "monitors": 1,
+            "smartphones": 1,
+            "cases": 1,
+            "chargers": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "type: two values within a category",
+      "url": "/api/catalog/products?path=electronics%2Faudio&type=headphones&type=speakers",
+      "query": { "path": "electronics/audio", "type": ["headphones", "speakers"] },
+      "webKit": {
+        "scope": ["electronics", "audio"],
+        "query": { "q": "", "types": ["headphones", "speakers"], "deals": false, "sort": "relevance", "page": 1 }
+      },
+      "expected": {
+        "ids": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"],
+        "total": 11,
+        "page": 1,
+        "pageCount": 1,
+        "facets": { "types": { "headphones": 8, "speakers": 3, "turntables": 1, "amplifiers": 2 } }
+      }
+    },
+    {
+      "name": "type: three values, price-desc",
+      "url": "/api/catalog/products?type=laptops&type=monitors&type=smartphones&sort=price-desc",
+      "query": { "type": ["laptops", "monitors", "smartphones"], "sort": "price-desc" },
+      "webKit": {
+        "scope": null,
+        "query": {
+          "q": "",
+          "types": ["laptops", "monitors", "smartphones"],
+          "deals": false,
+          "sort": "price-desc",
+          "page": 1
+        }
+      },
+      "expected": {
+        "ids": ["16", "18", "17"],
+        "total": 3,
+        "page": 1,
+        "pageCount": 1,
+        "facets": {
+          "types": {
+            "headphones": 8,
+            "speakers": 3,
+            "turntables": 1,
+            "amplifiers": 2,
+            "accessories": 1,
+            "laptops": 1,
+            "monitors": 1,
+            "smartphones": 1,
+            "cases": 1,
+            "chargers": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "type matches subcategories only: accessories leaves out apparel/accessories",
+      "url": "/api/catalog/products?type=accessories",
+      "query": { "type": ["accessories"] },
+      "webKit": {
+        "scope": null,
+        "query": { "q": "", "types": ["accessories"], "deals": false, "sort": "relevance", "page": 1 }
+      },
+      "expected": {
+        "ids": ["15"],
+        "total": 1,
+        "page": 1,
+        "pageCount": 1,
+        "facets": {
+          "types": {
+            "headphones": 8,
+            "speakers": 3,
+            "turntables": 1,
+            "amplifiers": 2,
+            "accessories": 1,
+            "laptops": 1,
+            "monitors": 1,
+            "smartphones": 1,
+            "cases": 1,
+            "chargers": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "type: a category's slug isn't a type",
+      "url": "/api/catalog/products?path=home&type=kitchen",
+      "query": { "path": "home", "type": ["kitchen"] },
+      "webKit": {
+        "scope": ["home"],
+        "query": { "q": "", "types": ["kitchen"], "deals": false, "sort": "relevance", "page": 1 }
+      },
+      "expected": { "ids": [], "total": 0, "page": 1, "pageCount": 1, "facets": { "types": {} } }
+    },
+    {
+      "name": "type: an unknown value matches nothing, but facets still count the base",
+      "url": "/api/catalog/products?path=electronics&type=no-such-type",
+      "query": { "path": "electronics", "type": ["no-such-type"] },
+      "webKit": {
+        "scope": ["electronics"],
+        "query": { "q": "", "types": ["no-such-type"], "deals": false, "sort": "relevance", "page": 1 }
+      },
+      "expected": {
+        "ids": [],
+        "total": 0,
+        "page": 1,
+        "pageCount": 1,
+        "facets": {
+          "types": {
+            "headphones": 8,
+            "speakers": 3,
+            "turntables": 1,
+            "amplifiers": 2,
+            "accessories": 1,
+            "laptops": 1,
+            "monitors": 1,
+            "smartphones": 1,
+            "cases": 1,
+            "chargers": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "type with q: facets.types ignores type",
+      "url": "/api/catalog/products?q=headphone&type=amplifiers",
+      "query": { "q": "headphone", "type": ["amplifiers"] },
+      "webKit": {
+        "scope": null,
+        "query": { "q": "headphone", "types": ["amplifiers"], "deals": false, "sort": "relevance", "page": 1 }
+      },
+      "expected": {
+        "ids": ["14"],
+        "total": 1,
+        "page": 1,
+        "pageCount": 1,
+        "facets": { "types": { "headphones": 8, "amplifiers": 1 } }
+      }
+    },
+    {
+      "name": "min=1999: $19.99 leaves out $19",
+      "url": "/api/catalog/products?min=1999",
+      "query": { "min": "1999" },
+      "webKit": {
+        "scope": null,
+        "query": { "q": "", "types": [], "min": 19.99, "deals": false, "sort": "relevance", "page": 1 }
+      },
+      "expected": {
+        "ids": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
+        "total": 60,
+        "page": 1,
+        "pageCount": 5,
+        "facets": {
+          "types": {
+            "headphones": 8,
+            "speakers": 3,
+            "turntables": 1,
+            "amplifiers": 2,
+            "laptops": 1,
+            "monitors": 1,
+            "smartphones": 1,
+            "cases": 1,
+            "chargers": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "max=1999: $19.99 keeps $19",
+      "url": "/api/catalog/products?max=1999",
+      "query": { "max": "1999" },
+      "webKit": {
+        "scope": null,
+        "query": { "q": "", "types": [], "max": 19.99, "deals": false, "sort": "relevance", "page": 1 }
+      },
+      "expected": {
+        "ids": ["15", "40", "41", "48", "49", "51", "55", "56", "58", "60", "67", "70"],
+        "total": 12,
+        "page": 1,
+        "pageCount": 1,
+        "facets": { "types": { "accessories": 1 } }
+      }
+    },
+    {
+      "name": "min and max between whole dollars, price-asc",
+      "url": "/api/catalog/products?min=1901&max=2401&sort=price-asc",
+      "query": { "min": "1901", "max": "2401", "sort": "price-asc" },
+      "webKit": {
+        "scope": null,
+        "query": { "q": "", "types": [], "min": 19.01, "max": 24.01, "deals": false, "sort": "price-asc", "page": 1 }
+      },
+      "expected": { "ids": ["53", "38", "57", "61"], "total": 4, "page": 1, "pageCount": 1, "facets": { "types": {} } }
+    },
+    {
+      "name": "min equal to max: both bounds are inclusive",
+      "url": "/api/catalog/products?min=1900&max=1900",
+      "query": { "min": "1900", "max": "1900" },
+      "webKit": {
+        "scope": null,
+        "query": { "q": "", "types": [], "min": 19, "max": 19, "deals": false, "sort": "relevance", "page": 1 }
+      },
+      "expected": { "ids": ["48", "55", "67"], "total": 3, "page": 1, "pageCount": 1, "facets": { "types": {} } }
+    },
+    {
+      "name": "min above max matches nothing",
+      "url": "/api/catalog/products?min=50000&max=10000",
+      "query": { "min": "50000", "max": "10000" },
+      "webKit": {
+        "scope": null,
+        "query": { "q": "", "types": [], "min": 500, "max": 100, "deals": false, "sort": "relevance", "page": 1 }
+      },
+      "expected": { "ids": [], "total": 0, "page": 1, "pageCount": 1, "facets": { "types": {} } }
+    },
+    {
+      "name": "rating=4.5",
+      "url": "/api/catalog/products?rating=4.5",
+      "query": { "rating": "4.5" },
+      "webKit": {
+        "scope": null,
+        "query": { "q": "", "types": [], "rating": 4.5, "deals": false, "sort": "relevance", "page": 1 }
+      },
+      "expected": {
+        "ids": ["2", "7", "9", "10", "12", "13", "14", "15", "16", "18", "20", "21"],
+        "total": 46,
+        "page": 1,
+        "pageCount": 4,
+        "facets": {
+          "types": {
+            "headphones": 2,
+            "speakers": 2,
+            "turntables": 1,
+            "amplifiers": 2,
+            "accessories": 1,
+            "laptops": 1,
+            "smartphones": 1,
+            "chargers": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "a fractional rating within a category",
+      "url": "/api/catalog/products?path=electronics%2Faudio&rating=4.45",
+      "query": { "path": "electronics/audio", "rating": "4.45" },
+      "webKit": {
+        "scope": ["electronics", "audio"],
+        "query": { "q": "", "types": [], "rating": 4.45, "deals": false, "sort": "relevance", "page": 1 }
+      },
+      "expected": {
+        "ids": ["2", "7", "9", "10", "12", "13", "14"],
+        "total": 7,
+        "page": 1,
+        "pageCount": 1,
+        "facets": { "types": { "headphones": 2, "speakers": 2, "turntables": 1, "amplifiers": 2 } }
+      }
+    },
+    {
+      "name": "rating=4.8, sorted by rating",
+      "url": "/api/catalog/products?rating=4.8&sort=rating",
+      "query": { "rating": "4.8", "sort": "rating" },
+      "webKit": {
+        "scope": null,
+        "query": { "q": "", "types": [], "rating": 4.8, "deals": false, "sort": "rating", "page": 1 }
+      },
+      "expected": {
+        "ids": ["55", "2", "48", "58", "52", "69", "22"],
+        "total": 7,
+        "page": 1,
+        "pageCount": 1,
+        "facets": { "types": { "headphones": 1 } }
+      }
+    },
+    {
+      "name": "deals=1: on sale only",
+      "url": "/api/catalog/products?deals=1",
+      "query": { "deals": "1" },
+      "webKit": { "scope": null, "query": { "q": "", "types": [], "deals": true, "sort": "relevance", "page": 1 } },
+      "expected": {
+        "ids": ["1", "9", "11", "16", "23", "30", "34", "45", "68"],
+        "total": 9,
+        "page": 1,
+        "pageCount": 1,
+        "facets": { "types": { "headphones": 1, "speakers": 2, "laptops": 1 } }
+      }
+    },
+    {
+      "name": "deals=1 within a department, price-desc",
+      "url": "/api/catalog/products?path=electronics&deals=1&sort=price-desc",
+      "query": { "path": "electronics", "deals": "1", "sort": "price-desc" },
+      "webKit": {
+        "scope": ["electronics"],
+        "query": { "q": "", "types": [], "deals": true, "sort": "price-desc", "page": 1 }
+      },
+      "expected": {
+        "ids": ["16", "9", "23", "1", "11"],
+        "total": 5,
+        "page": 1,
+        "pageCount": 1,
+        "facets": { "types": { "headphones": 1, "speakers": 2, "laptops": 1 } }
+      }
+    },
+    {
+      "name": "api.md's reference SQL: path, a multi-term q, min, rating and type",
+      "url": "/api/catalog/products?q=wireless+headphones&path=electronics%2Faudio&type=headphones&min=5000&rating=4",
+      "query": {
+        "q": "wireless headphones",
+        "path": "electronics/audio",
+        "type": ["headphones"],
+        "min": "5000",
+        "rating": "4"
+      },
+      "webKit": {
+        "scope": ["electronics", "audio"],
+        "query": {
+          "q": "wireless headphones",
+          "types": ["headphones"],
+          "min": 50,
+          "rating": 4,
+          "deals": false,
+          "sort": "relevance",
+          "page": 1
+        }
+      },
+      "expected": { "ids": ["2"], "total": 1, "page": 1, "pageCount": 1, "facets": { "types": { "headphones": 1 } } }
+    },
+    {
+      "name": "q, two types, min and rating, sorted by rating",
+      "url": "/api/catalog/products?q=audio&type=headphones&type=amplifiers&min=10000&rating=4.5&sort=rating",
+      "query": {
+        "q": "audio",
+        "type": ["headphones", "amplifiers"],
+        "min": "10000",
+        "rating": "4.5",
+        "sort": "rating"
+      },
+      "webKit": {
+        "scope": null,
+        "query": {
+          "q": "audio",
+          "types": ["headphones", "amplifiers"],
+          "min": 100,
+          "rating": 4.5,
+          "deals": false,
+          "sort": "rating",
+          "page": 1
+        }
+      },
+      "expected": {
+        "ids": ["7", "13", "14"],
+        "total": 3,
+        "page": 1,
+        "pageCount": 1,
+        "facets": { "types": { "headphones": 1, "speakers": 1, "turntables": 1, "amplifiers": 2 } }
+      }
+    },
+    {
+      "name": "path, q=s, max and deals, price-asc",
+      "url": "/api/catalog/products?q=s&path=electronics&max=30000&deals=1&sort=price-asc",
+      "query": { "q": "s", "path": "electronics", "max": "30000", "deals": "1", "sort": "price-asc" },
+      "webKit": {
+        "scope": ["electronics"],
+        "query": { "q": "s", "types": [], "max": 300, "deals": true, "sort": "price-asc", "page": 1 }
+      },
+      "expected": {
+        "ids": ["11", "1", "23"],
+        "total": 3,
+        "page": 1,
+        "pageCount": 1,
+        "facets": { "types": { "headphones": 1, "speakers": 1 } }
+      }
+    },
+    {
+      "name": "page 2 of a one-page result answers page 1",
+      "url": "/api/catalog/products?q=s&type=headphones&type=speakers&page=2",
+      "query": { "q": "s", "type": ["headphones", "speakers"], "page": "2" },
+      "webKit": {
+        "scope": null,
+        "query": { "q": "s", "types": ["headphones", "speakers"], "deals": false, "sort": "relevance", "page": 2 }
+      },
+      "expected": {
+        "ids": ["1", "2", "4", "5", "6", "7", "9", "10", "11", "3", "8"],
+        "total": 11,
+        "page": 1,
+        "pageCount": 1,
+        "facets": {
+          "types": {
+            "headphones": 8,
+            "speakers": 3,
+            "turntables": 1,
+            "amplifiers": 2,
+            "accessories": 1,
+            "laptops": 1,
+            "monitors": 1,
+            "smartphones": 1,
+            "cases": 1,
+            "chargers": 1
+          }
+        }
+      }
+    }
+  ],
+  "popular": {
+    "name": "the home page's Popular right now: the 8 most-reviewed products",
+    "url": "/api/catalog/products?sort=reviews&pageSize=8",
+    "query": { "sort": "reviews", "pageSize": "8" },
+    "expected": { "ids": ["2", "38", "15", "19", "20", "49", "44", "25"] }
+  },
+  "departments": {
+    "url": "/api/catalog/departments",
+    "expected": {
+      "departments": [
+        {
+          "slug": "electronics",
+          "name": "Electronics",
+          "featured": true,
+          "count": 26,
+          "categories": [
+            {
+              "slug": "audio",
+              "name": "Audio",
+              "count": 14,
+              "subcategories": [
+                { "slug": "headphones", "name": "Headphones", "count": 8 },
+                { "slug": "speakers", "name": "Speakers", "count": 3 },
+                { "slug": "turntables", "name": "Turntables", "count": 1 },
+                { "slug": "amplifiers", "name": "Amplifiers", "count": 2 }
+              ]
+            },
+            {
+              "slug": "computers",
+              "name": "Computers",
+              "count": 3,
+              "subcategories": [
+                { "slug": "laptops", "name": "Laptops", "count": 1 },
+                { "slug": "monitors", "name": "Monitors", "count": 1 },
+                { "slug": "accessories", "name": "Accessories", "count": 1 }
+              ]
+            },
+            {
+              "slug": "phones",
+              "name": "Phones",
+              "count": 3,
+              "subcategories": [
+                { "slug": "smartphones", "name": "Smartphones", "count": 1 },
+                { "slug": "cases", "name": "Cases", "count": 1 },
+                { "slug": "chargers", "name": "Chargers", "count": 1 }
+              ]
+            },
+            { "slug": "cameras", "name": "Cameras", "count": 2, "subcategories": [] },
+            { "slug": "wearables", "name": "Wearables", "count": 2, "subcategories": [] },
+            { "slug": "gaming", "name": "Gaming", "count": 2, "subcategories": [] }
+          ]
+        },
+        {
+          "slug": "home",
+          "name": "Home",
+          "featured": true,
+          "count": 6,
+          "categories": [
+            { "slug": "kitchen", "name": "Kitchen", "count": 2, "subcategories": [] },
+            { "slug": "furniture", "name": "Furniture", "count": 1, "subcategories": [] },
+            { "slug": "bedding", "name": "Bedding", "count": 1, "subcategories": [] },
+            { "slug": "lighting", "name": "Lighting", "count": 1, "subcategories": [] },
+            { "slug": "storage", "name": "Storage", "count": 1, "subcategories": [] }
+          ]
+        },
+        {
+          "slug": "apparel",
+          "name": "Apparel",
+          "featured": true,
+          "count": 5,
+          "categories": [
+            { "slug": "women", "name": "Women", "count": 1, "subcategories": [] },
+            { "slug": "men", "name": "Men", "count": 1, "subcategories": [] },
+            { "slug": "kids", "name": "Kids", "count": 1, "subcategories": [] },
+            { "slug": "shoes", "name": "Shoes", "count": 1, "subcategories": [] },
+            { "slug": "accessories", "name": "Accessories", "count": 1, "subcategories": [] }
+          ]
+        },
+        {
+          "slug": "beauty",
+          "name": "Beauty",
+          "featured": true,
+          "count": 5,
+          "categories": [
+            { "slug": "skincare", "name": "Skincare", "count": 2, "subcategories": [] },
+            { "slug": "makeup", "name": "Makeup", "count": 1, "subcategories": [] },
+            { "slug": "haircare", "name": "Haircare", "count": 1, "subcategories": [] },
+            { "slug": "fragrance", "name": "Fragrance", "count": 1, "subcategories": [] }
+          ]
+        },
+        {
+          "slug": "sports",
+          "name": "Sports",
+          "featured": true,
+          "count": 5,
+          "categories": [
+            { "slug": "fitness", "name": "Fitness", "count": 2, "subcategories": [] },
+            { "slug": "running", "name": "Running", "count": 1, "subcategories": [] },
+            { "slug": "cycling", "name": "Cycling", "count": 1, "subcategories": [] },
+            { "slug": "outdoor", "name": "Outdoor", "count": 1, "subcategories": [] }
+          ]
+        },
+        {
+          "slug": "grocery",
+          "name": "Grocery",
+          "featured": true,
+          "count": 4,
+          "categories": [
+            { "slug": "pantry", "name": "Pantry", "count": 1, "subcategories": [] },
+            { "slug": "snacks", "name": "Snacks", "count": 1, "subcategories": [] },
+            { "slug": "beverages", "name": "Beverages", "count": 1, "subcategories": [] },
+            { "slug": "breakfast", "name": "Breakfast", "count": 1, "subcategories": [] }
+          ]
+        },
+        {
+          "slug": "toys",
+          "name": "Toys",
+          "featured": false,
+          "count": 4,
+          "categories": [
+            { "slug": "building-sets", "name": "Building sets", "count": 1, "subcategories": [] },
+            { "slug": "puzzles", "name": "Puzzles", "count": 1, "subcategories": [] },
+            { "slug": "outdoor-play", "name": "Outdoor play", "count": 1, "subcategories": [] },
+            { "slug": "plush", "name": "Plush", "count": 1, "subcategories": [] }
+          ]
+        },
+        {
+          "slug": "books",
+          "name": "Books",
+          "featured": false,
+          "count": 4,
+          "categories": [
+            { "slug": "fiction", "name": "Fiction", "count": 1, "subcategories": [] },
+            { "slug": "non-fiction", "name": "Non-fiction", "count": 1, "subcategories": [] },
+            { "slug": "childrens", "name": "Children's", "count": 1, "subcategories": [] },
+            { "slug": "cookbooks", "name": "Cookbooks", "count": 1, "subcategories": [] }
+          ]
+        },
+        {
+          "slug": "garden",
+          "name": "Garden",
+          "featured": false,
+          "count": 4,
+          "categories": [
+            { "slug": "tools", "name": "Tools", "count": 1, "subcategories": [] },
+            { "slug": "plants", "name": "Plants & seeds", "count": 1, "subcategories": [] },
+            { "slug": "outdoor-furniture", "name": "Outdoor furniture", "count": 1, "subcategories": [] },
+            { "slug": "watering", "name": "Watering", "count": 1, "subcategories": [] }
+          ]
+        },
+        {
+          "slug": "pets",
+          "name": "Pets",
+          "featured": false,
+          "count": 3,
+          "categories": [
+            { "slug": "dogs", "name": "Dogs", "count": 1, "subcategories": [] },
+            { "slug": "cats", "name": "Cats", "count": 1, "subcategories": [] },
+            { "slug": "aquatics", "name": "Aquatics", "count": 1, "subcategories": [] }
+          ]
+        },
+        {
+          "slug": "health",
+          "name": "Health",
+          "featured": false,
+          "count": 3,
+          "categories": [
+            { "slug": "vitamins", "name": "Vitamins", "count": 1, "subcategories": [] },
+            { "slug": "personal-care", "name": "Personal care", "count": 1, "subcategories": [] },
+            { "slug": "first-aid", "name": "First aid", "count": 1, "subcategories": [] }
+          ]
+        },
+        {
+          "slug": "office",
+          "name": "Office",
+          "featured": false,
+          "count": 3,
+          "categories": [
+            { "slug": "stationery", "name": "Stationery", "count": 1, "subcategories": [] },
+            { "slug": "desk", "name": "Desk accessories", "count": 1, "subcategories": [] },
+            { "slug": "printers", "name": "Printers & ink", "count": 1, "subcategories": [] }
+          ]
+        }
+      ]
+    }
+  },
+  "refine": [
+    {
+      "url": "/api/catalog/search/refine?q=headphone",
+      "query": { "q": "headphone" },
+      "expected": { "departments": [{ "slug": "electronics", "name": "Electronics", "count": 9 }] }
+    },
+    {
+      "url": "/api/catalog/search/refine?q=headphones",
+      "query": { "q": "headphones" },
+      "expected": { "departments": [{ "slug": "electronics", "name": "Electronics", "count": 9 }] }
+    },
+    {
+      "url": "/api/catalog/search/refine?q=studio+headphone",
+      "query": { "q": "studio headphone" },
+      "expected": { "departments": [{ "slug": "electronics", "name": "Electronics", "count": 2 }] }
+    },
+    {
+      "url": "/api/catalog/search/refine?q=wireless",
+      "query": { "q": "wireless" },
+      "expected": {
+        "departments": [
+          { "slug": "electronics", "name": "Electronics", "count": 2 },
+          { "slug": "office", "name": "Office", "count": 1 }
+        ]
+      }
+    },
+    {
+      "url": "/api/catalog/search/refine?q=kit",
+      "query": { "q": "kit" },
+      "expected": {
+        "departments": [
+          { "slug": "home", "name": "Home", "count": 2 },
+          { "slug": "toys", "name": "Toys", "count": 4 },
+          { "slug": "garden", "name": "Garden", "count": 1 },
+          { "slug": "pets", "name": "Pets", "count": 1 },
+          { "slug": "health", "name": "Health", "count": 1 }
+        ]
+      }
+    },
+    {
+      "url": "/api/catalog/search/refine?q=lumen",
+      "query": { "q": "lumen" },
+      "expected": {
+        "departments": [
+          { "slug": "electronics", "name": "Electronics", "count": 4 },
+          { "slug": "home", "name": "Home", "count": 1 },
+          { "slug": "health", "name": "Health", "count": 1 }
+        ]
+      }
+    },
+    {
+      "url": "/api/catalog/search/refine?q=outdoor",
+      "query": { "q": "outdoor" },
+      "expected": {
+        "departments": [
+          { "slug": "sports", "name": "Sports", "count": 1 },
+          { "slug": "toys", "name": "Toys", "count": 1 },
+          { "slug": "garden", "name": "Garden", "count": 1 }
+        ]
+      }
+    },
+    {
+      "url": "/api/catalog/search/refine?q=children%27s",
+      "query": { "q": "children's" },
+      "expected": { "departments": [{ "slug": "books", "name": "Books", "count": 1 }] }
+    },
+    {
+      "url": "/api/catalog/search/refine?q=s",
+      "query": { "q": "s" },
+      "expected": {
+        "departments": [
+          { "slug": "electronics", "name": "Electronics", "count": 26 },
+          { "slug": "home", "name": "Home", "count": 6 },
+          { "slug": "apparel", "name": "Apparel", "count": 5 },
+          { "slug": "beauty", "name": "Beauty", "count": 5 },
+          { "slug": "sports", "name": "Sports", "count": 5 },
+          { "slug": "grocery", "name": "Grocery", "count": 4 },
+          { "slug": "toys", "name": "Toys", "count": 4 },
+          { "slug": "books", "name": "Books", "count": 4 },
+          { "slug": "garden", "name": "Garden", "count": 4 },
+          { "slug": "pets", "name": "Pets", "count": 3 },
+          { "slug": "health", "name": "Health", "count": 3 },
+          { "slug": "office", "name": "Office", "count": 3 }
+        ]
+      }
+    },
+    { "url": "/api/catalog/search/refine?q=_", "query": { "q": "_" }, "expected": { "departments": [] } },
+    { "url": "/api/catalog/search/refine?q=%25", "query": { "q": "%" }, "expected": { "departments": [] } },
+    {
+      "url": "/api/catalog/search/refine?q=xylophone",
+      "query": { "q": "xylophone" },
+      "expected": { "departments": [] }
+    }
+  ]
+}
