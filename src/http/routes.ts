@@ -3,8 +3,10 @@ import express, { type ErrorRequestHandler, type Request, type RequestHandler, t
 import * as z from "zod";
 
 // The route-definition pattern (api.md "OpenAPI snapshot"): each module exports a RouteTable, its router is built from
-// that table with buildRouter, and test/openapi.test.ts generates openapi.json from the same tables. A route can't be
-// served without being documented, or documented with schemas other than the ones it validates with.
+// that table with buildRouter, and test/openapi.test.ts generates openapi.json from the same tables. A table's route
+// can't be served without being documented, or documented with schemas other than the ones it validates with. Only
+// the plumbing sits outside the tables: service-kit's health and readiness routes, and GET /api/catalog/openapi.json
+// (http/openapi.ts), which serves the document itself.
 
 export type Method = "get" | "post" | "put" | "patch" | "delete";
 
