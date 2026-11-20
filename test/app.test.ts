@@ -1,8 +1,11 @@
+import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 import { createLogger, createPool } from "@dmitra088/nextshop-service-kit";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createApp } from "../src/app.js";
 import { envSchema } from "../src/config/env.js";
 import { createDb } from "../src/db/client.js";
+import { OPENAPI_FILE } from "../src/http/openapi.js";
 import { serve, type Served } from "./support/http.js";
 
 describe("catalog-service app", () => {
@@ -71,5 +74,30 @@ describe("catalog-service app", () => {
     expect(response.status).toBe(404);
     expect(response.headers.get("cache-control")).toBe("private, no-store");
     expect(await response.json()).toEqual({ error: { code: "not_found", message: "Not found." } });
+  });
+
+  it("serves the committed openapi.json for the dev gateway's Swagger UI", async () => {
+    // The repo root's file: the one test/openapi.test.ts keeps in step with the routes.
+    expect(OPENAPI_FILE).toBe(fileURLToPath(new URL("../openapi.json", import.meta.url)));
+    const response = await fetch(`${served.base}/api/catalog/openapi.json`);
+    expect(response.status).toBe(200);
+    expect(response.headers.get("content-type")).toBe("application/json; charset=utf-8");
+    expect(response.headers.get("cache-control")).toBe("private, no-store");
+    const document = (await response.json()) as { openapi: string; paths: Record<string, unknown> };
+    expect(document).toEqual(JSON.parse(await readFile(OPENAPI_FILE, "utf8")));
+    expect(document.openapi).toBe("3.1.0");
+    expect(Object.keys(document.paths)).toContain("/api/catalog/products");
+  });
+
+  it("serves no openapi.json with API_DOCS_ENABLED=false, as production does by default", async () => {
+    const off = envSchema.parse({ NODE_ENV: "test", API_DOCS_ENABLED: "false" });
+    const docsOff = await serve(createApp({ env: off, logger, pool, db: createDb(pool) }));
+    try {
+      const response = await fetch(`${docsOff.base}/api/catalog/openapi.json`);
+      expect(response.status).toBe(404);
+      expect(await response.json()).toEqual({ error: { code: "not_found", message: "Not found." } });
+    } finally {
+      await docsOff.close();
+    }
   });
 });

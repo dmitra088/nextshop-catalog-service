@@ -15,10 +15,12 @@ export const DEV_DEFAULTS = {
 /** service-kit's internalAuth() rejects every request when its token is shorter, so a shorter one can't start. */
 export const MIN_INTERNAL_API_TOKEN_LENGTH = 32;
 
-const optional = z.preprocess(
-  (value) => (typeof value === "string" && value.trim() === "" ? undefined : value),
-  z.string().trim().optional()
-);
+const emptyAsUnset = (value: unknown) => (typeof value === "string" && value.trim() === "" ? undefined : value);
+
+const optional = z.preprocess(emptyAsUnset, z.string().trim().optional());
+
+/** Exactly "true" or "false"; empty or unset leaves the choice to NODE_ENV. */
+const flag = z.preprocess(emptyAsUnset, z.enum(["true", "false"]).optional());
 
 const isHttpUrl = (value: string) => {
   try {
@@ -52,6 +54,11 @@ export const envSchema = z
       (value) => value === undefined || value.length >= MIN_INTERNAL_API_TOKEN_LENGTH,
       { message: `must be at least ${MIN_INTERNAL_API_TOKEN_LENGTH} characters` }
     ),
+    /**
+     * Serve the committed openapi.json at GET /api/catalog/openapi.json, for the dev gateway's Swagger UI
+     * (http://localhost:3000/api/docs). Unset, it is on outside production and off in production.
+     */
+    API_DOCS_ENABLED: flag,
     LOG_LEVEL: z.enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"]).default("info"),
     GIT_SHA: z.string().trim().min(1).default("dev"),
   })
@@ -70,6 +77,8 @@ export const envSchema = z
       AUTH_INTERNAL_URL: required("AUTH_INTERNAL_URL"),
       PUBLIC_URL: new URL(required("PUBLIC_URL")).origin,
       INTERNAL_API_TOKEN: required("INTERNAL_API_TOKEN"),
+      API_DOCS_ENABLED:
+        env.API_DOCS_ENABLED === undefined ? env.NODE_ENV !== "production" : env.API_DOCS_ENABLED === "true",
     };
   });
 

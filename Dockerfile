@@ -24,6 +24,9 @@ COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 # The SQL migrations and meta/_journal.json, at /app/migrations: dist/index.js applies them before it listens.
 COPY migrations ./migrations
+# GET /api/catalog/openapi.json serves it (dist/http/openapi.js reads /app/openapi.json), but only with
+# API_DOCS_ENABLED=true: it is off in production by default.
+COPY openapi.json ./openapi.json
 # The image's built-in non-root user (uid 1000). The app writes nothing to disk.
 USER node
 EXPOSE 4000

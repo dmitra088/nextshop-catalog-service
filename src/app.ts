@@ -13,6 +13,7 @@ import type { Pool } from "pg";
 import type { Env } from "./config/env.js";
 import type { Database } from "./db/client.js";
 import { noStore } from "./http/cache.js";
+import { openApiRouter } from "./http/openapi.js";
 import { adminRouter, adminRoutes } from "./modules/admin/admin.routes.js";
 import { GATEWAY_HEALTH_PATH } from "./modules/health/health.routes.js";
 import { productsRouter, productsRoutes } from "./modules/products/products.routes.js";
@@ -22,7 +23,7 @@ import { taxonomyRouter, taxonomyRoutes } from "./modules/taxonomy/taxonomy.rout
 const SERVICE = "catalog-service";
 
 export type AppDeps = {
-  env: Pick<Env, "GIT_SHA" | "PUBLIC_URL" | "AUTH_INTERNAL_URL">;
+  env: Pick<Env, "GIT_SHA" | "PUBLIC_URL" | "AUTH_INTERNAL_URL" | "API_DOCS_ENABLED">;
   logger: Logger;
   /** The service's own pool: GET /readyz asks it, and nothing else. */
   pool: Pool;
@@ -48,6 +49,9 @@ export function createApp({ env, logger, pool, db }: AppDeps): express.Express {
   app.use(noStore);
   // JSON only, and writes only from the gateway origin. There is no CORS: browsers reach this service same-origin.
   app.use(requireJson, requireSameOrigin(env.PUBLIC_URL), express.json({ limit: "100kb" }));
+
+  // GET /api/catalog/openapi.json for the dev gateway's Swagger UI; off in production unless API_DOCS_ENABLED=true.
+  if (env.API_DOCS_ENABLED) app.use(openApiRouter());
 
   // api.md's mount order: /internal (internalAuth), then /api/catalog/admin (requireAdmin), then the public reads,
   // which need no guard. Their 200s are the only responses sent with Cache-Control: public (http/cache.ts).

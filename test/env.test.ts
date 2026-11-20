@@ -86,3 +86,22 @@ describe("INTERNAL_API_TOKEN", () => {
     expect(issuesOf({ INTERNAL_API_TOKEN: "short" })).toEqual(["INTERNAL_API_TOKEN: must be at least 32 characters"]);
   });
 });
+
+describe("API_DOCS_ENABLED", () => {
+  it("is on outside production and off in production unless set", () => {
+    expect(envSchema.parse({}).API_DOCS_ENABLED).toBe(true);
+    expect(envSchema.parse({ NODE_ENV: "test" }).API_DOCS_ENABLED).toBe(true);
+    expect(envSchema.parse(PRODUCTION).API_DOCS_ENABLED).toBe(false);
+    // An empty line in an env file keeps the default.
+    expect(envSchema.parse({ ...PRODUCTION, API_DOCS_ENABLED: " " }).API_DOCS_ENABLED).toBe(false);
+    expect(envSchema.parse({ API_DOCS_ENABLED: "" }).API_DOCS_ENABLED).toBe(true);
+  });
+
+  it("takes exactly true or false, in any environment", () => {
+    expect(envSchema.parse({ ...PRODUCTION, API_DOCS_ENABLED: "true" }).API_DOCS_ENABLED).toBe(true);
+    expect(envSchema.parse({ API_DOCS_ENABLED: "false" }).API_DOCS_ENABLED).toBe(false);
+    for (const value of ["TRUE", "1", "yes", "on"]) {
+      expect(issuesOf({ API_DOCS_ENABLED: value }), value).toHaveLength(1);
+    }
+  });
+});
