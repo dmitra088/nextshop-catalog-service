@@ -4,7 +4,7 @@
   "private": true,
   "description": "NextShop catalog-service (Express 5 + PostgreSQL).",
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/dmitra088/nextshop-catalog-service.git"

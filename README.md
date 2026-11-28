@@ -1,5 +1,12 @@
 # nextshop-catalog-service
 
+[![CI](https://github.com/dmitra088/nextshop-catalog-service/actions/workflows/ci.yml/badge.svg)](https://github.com/dmitra088/nextshop-catalog-service/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+> Part of **[NextShop](https://github.com/dmitra088/nextshop-infra)**: Next.js 16 multi-zone microfrontends with Express 5 + PostgreSQL
+> services. [Live demo](https://140-245-254-0.sslip.io) · [Architecture](https://github.com/dmitra088/nextshop-infra/blob/main/docs/architecture.md) ·
+> [All ten repos](https://github.com/dmitra088/nextshop-infra#repos)
+
 NextShop's product catalog API, built on Express 5 and PostgreSQL 17 with Drizzle.
 
 The NextShop backend is three microservices. Each one is its own git repo with its own database. They share no
@@ -306,3 +313,7 @@ The tests run against a real Postgres 17, never a mock, and each run makes its o
 [db]: https://github.com/dmitra088/nextshop-infra/blob/main/docs/backend/database.md#catalog_db
 [b2]: https://github.com/dmitra088/nextshop-infra/blob/main/docs/backend/execution-plan.md#b2-catalog-service
 [b7]: https://github.com/dmitra088/nextshop-infra/blob/main/docs/backend/execution-plan.md#b7-aws-rollout
+
+## License
+
+[MIT](LICENSE) © 2026 Debjoy Mitra
