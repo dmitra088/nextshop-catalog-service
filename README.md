@@ -19,10 +19,11 @@ tables and talk to each other only over HTTP:
 | order-service | [nextshop-order-service][order-repo] | `order_db` | `/api/orders` |
 
 catalog-service owns `catalog_db`: the departments and categories, the products with their colours and stock, and
-the stock reservation tables. Browsers reach it through the gateway (Caddy) at `/api/catalog`. order-service calls it
-directly on the internal network (`CATALOG_INTERNAL_URL`), and so will the zones' server code once web-kit 0.2.0
-moves them off web-kit 0.1.0's mock catalog. The only service it calls is auth-service, to check admin sessions. Dev
-port **4001**, container port 4000.
+the stock reservation tables. Browsers and the mobile app reach it through the gateway (Caddy) at `/api/catalog`. The
+storefront's catalog pages call it from server code through web-kit 0.2.0's `api/catalog`, directly on the internal
+network (`CATALOG_INTERNAL_URL`); the cart, wishlist, orders and admin still use web-kit's mock catalog. order-service
+will call it the same way once its API is built. The only service it calls is auth-service, to check admin sessions.
+Dev port **4001**, container port 4000.
 
 The HTTP contract is nextshop-infra's [`docs/backend/api.md`][api]. Its [catalog-service section][api-catalog] has
 every route with its request and response schemas and error codes, and its Conventions the rules both services
@@ -92,7 +93,7 @@ The internal stock reservation API that order-service's checkout will call: `PUT
 to reserve an order's stock and `POST /internal/stock/reservations/:orderId/release` to give it back, at the app root
 behind `internalAuth()` (`X-Internal-Token`), as api.md's [Internal reservation API][internal-api] specifies. Its
 tables are already in the schema, but until it's built `/internal/*` answers 404, so a real checkout can't reserve
-stock here (order-service's own tests use a stub).
+stock here.
 
 ## Startup, health and readiness
 
@@ -159,8 +160,9 @@ exits 1. Outside production every variable has a local default, so `npm run dev`
 - `PUBLIC_URL` is the gateway origin. A write whose `Origin` (or `Referer`) has another origin gets 403 `bad_origin`.
 - `INTERNAL_API_TOKEN` is what order-service will send as `X-Internal-Token` once the internal API exists. A value
   you set must be at least 32 characters in every environment, and the same in order-service's `.env`. Left unset or
-  empty outside production, both services use the built-in `nextshop-dev-internal-token-not-a-secret`. Production
-  reads it from the SSM SecureString `/nextshop/prod/internal-api-token` and refuses to start without it.
+  empty outside production, catalog-service uses the built-in `nextshop-dev-internal-token-not-a-secret`, and
+  order-service will use the same one. Production reads it from the SSM SecureString
+  `/nextshop/prod/internal-api-token` and refuses to start without it.
 - `API_DOCS_ENABLED` (`true` or `false`) decides whether `GET /api/catalog/openapi.json` is served. Unset or empty,
   it's on outside production and off in production.
 - `GIT_SHA` is the commit the health and readiness paths report.
