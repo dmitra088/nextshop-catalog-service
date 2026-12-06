@@ -2,8 +2,10 @@ name: Deploy
 
 # Not deployed until Phase 2: the job is skipped while the repository variable DEPLOY_ENABLED is unset, which keeps the
 # production box's memory for the apps that are live. Set DEPLOY_ENABLED=true to deploy.
-# The shared workflow in nextshop-infra builds the arm64 image, pushes it to ECR, rolls it out on the EC2 host and
-# checks /api/catalog/healthz through CloudFront, asserting the deployed SHA.
+# In Phase 2, on AWS, the shared workflow in nextshop-infra builds the arm64 image, pushes it to ECR, rolls it out on
+# the EC2 host and checks /api/catalog/healthz through CloudFront, asserting the deployed SHA. While its VPS_HOST is
+# set (the Oracle VM today), a run here fails after the build without reaching the VM: this repo has no VPS_SSH_KEY
+# secret and passes none (no secrets: inherit).
 on:
   push:
     branches: [main]
